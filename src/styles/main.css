@@ -1,0 +1,199 @@
+:root {
+  --bg: #f3efe6;
+  --panel: #fffaf0;
+  --panel-border: #d3c7af;
+  --text: #2e2a22;
+  --muted: #756b59;
+  --cell: #efe4d0;
+  --snake: #4a7c59;
+  --snake-head: #2f5d3a;
+  --food: #c65d3b;
+  --button: #f2e6d0;
+  --button-active: #e6d4b5;
+  --shadow: 0 18px 40px rgba(46, 42, 34, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.65), transparent 35%),
+    linear-gradient(180deg, #efe5d4 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(100%, 560px);
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.panel__header,
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 0.95;
+}
+
+.scoreboard {
+  min-width: 92px;
+  text-align: right;
+}
+
+.scoreboard span,
+#status {
+  color: var(--muted);
+}
+
+.scoreboard strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.statusbar {
+  margin: 20px 0 18px;
+  align-items: flex-start;
+}
+
+#status {
+  margin: 0;
+  min-height: 40px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button,
+.controls button {
+  border: 1px solid var(--panel-border);
+  background: var(--button);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.actions button {
+  padding: 10px 14px;
+}
+
+.actions button:hover,
+.controls button:hover,
+.actions button:focus-visible,
+.controls button:focus-visible {
+  background: var(--button-active);
+}
+
+.actions button:active,
+.controls button:active {
+  transform: translateY(1px);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  background: #d8ccb6;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid var(--panel-border);
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: var(--cell);
+  border-radius: 6px;
+}
+
+.cell--snake {
+  background: var(--snake);
+}
+
+.cell--head {
+  background: var(--snake-head);
+}
+
+.cell--food {
+  background: var(--food);
+}
+
+.controls {
+  width: fit-content;
+  margin: 20px auto 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.controls__row {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 10px;
+}
+
+.controls button {
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .panel__header,
+  .statusbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scoreboard {
+    text-align: left;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}

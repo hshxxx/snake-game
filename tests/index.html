@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Logic Tests</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        background: #f3efe6;
+        color: #2e2a22;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+      }
+
+      p {
+        color: #756b59;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #fffaf0;
+        border: 1px solid #d3c7af;
+      }
+
+      .passed {
+        border-color: #7aa17f;
+      }
+
+      .failed {
+        border-color: #c65d3b;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Snake Logic Tests</h1>
+      <p id="summary">运行中...</p>
+      <ul id="results"></ul>
+    </main>
+
+    <script type="module">
+      import { runSnakeLogicTests } from "./snake-logic.test.js";
+
+      const results = runSnakeLogicTests();
+      const summary = document.querySelector("#summary");
+      const list = document.querySelector("#results");
+      const failed = results.filter((result) => result.status === "failed");
+
+      summary.textContent =
+        failed.length === 0
+          ? `全部通过，共 ${results.length} 项。`
+          : `失败 ${failed.length} 项 / 共 ${results.length} 项。`;
+
+      for (const result of results) {
+        const item = document.createElement("li");
+        item.className = result.status;
+        item.textContent =
+          result.status === "passed"
+            ? `PASS: ${result.name}`
+            : `FAIL: ${result.name} - ${result.error}`;
+        list.appendChild(item);
+      }
+
+      if (failed.length > 0) {
+        throw new Error(`${failed.length} tests failed.`);
+      }
+    </script>
+  </body>
+</html>

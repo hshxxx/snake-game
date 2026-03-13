@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Classic Snake</p>
+            <h1>Snake</h1>
+          </div>
+          <div class="scoreboard">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+        </div>
+
+        <div class="statusbar">
+          <p id="status">按方向键、WASD 或屏幕按钮开始。</p>
+          <div class="actions">
+            <button id="pause-button" type="button">暂停</button>
+            <button id="restart-button" type="button">重新开始</button>
+          </div>
+        </div>
+
+        <div
+          id="board"
+          class="board"
+          role="grid"
+          aria-label="Snake game board"
+        ></div>
+
+        <section class="controls" aria-label="游戏控制">
+          <button type="button" data-direction="up" aria-label="向上">↑</button>
+          <div class="controls__row">
+            <button type="button" data-direction="left" aria-label="向左">←</button>
+            <button type="button" data-direction="down" aria-label="向下">↓</button>
+            <button type="button" data-direction="right" aria-label="向右">→</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
